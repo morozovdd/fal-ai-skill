@@ -1,0 +1,10 @@
+{
+  "name": "fal-ai",
+  "version": "1.0.0",
+  "description": "Generate images, videos, audio, 3D models, edit media, train custom models, and more using fal.ai",
+  "author": {
+    "name": "morozovdd"
+  },
+  "homepage": "https://github.com/fal-ai-community/skills",
+  "license": "MIT"
+}
