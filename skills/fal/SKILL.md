@@ -44,7 +44,7 @@ digraph fal_workflow {
 
 ## Script Reference
 
-All scripts live in `skills/fal/scripts/`. Run with `bash skills/fal/scripts/<name>.sh`.
+The session-start hook injects the full script path into your context. Use it as shown. If the path was not injected, resolve it from the plugin root: `<plugin_root>/skills/fal/scripts/<name>.sh`.
 
 | Script | Purpose | Key Flags |
 |--------|---------|-----------|

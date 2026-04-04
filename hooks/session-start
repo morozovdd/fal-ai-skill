@@ -1,26 +1,37 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-CONTEXT="fal.ai skills available. Use the 'fal' skill for image/video/audio/3D generation, editing, analysis, model discovery, pricing, and training. Use 'fal-workflow' for multi-model JSON pipeline authoring. Requires: bash, curl, jq, FAL_KEY."
+# Resolve plugin root from hook location: hooks/ -> plugin root
+HOOK_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PLUGIN_ROOT="$(cd "$HOOK_DIR/.." && pwd)"
+
+# Detect platform-specific plugin root
+if [ -n "${CURSOR_PLUGIN_ROOT:-}" ]; then
+    FAL_SCRIPTS="${CURSOR_PLUGIN_ROOT}/skills/fal/scripts"
+elif [ -n "${CLAUDE_PLUGIN_ROOT:-}" ]; then
+    FAL_SCRIPTS="${CLAUDE_PLUGIN_ROOT}/skills/fal/scripts"
+elif [ -n "${COPILOT_CLI:-}" ]; then
+    FAL_SCRIPTS="${PLUGIN_ROOT}/skills/fal/scripts"
+else
+    FAL_SCRIPTS="${PLUGIN_ROOT}/skills/fal/scripts"
+fi
+
+CONTEXT="fal.ai skills available. Use the 'fal' skill for image/video/audio/3D generation, editing, analysis, model discovery, pricing, and training. Use 'fal-workflow' for multi-model JSON pipeline authoring. Run scripts with: bash ${FAL_SCRIPTS}/<script>.sh. Requires: bash, curl, jq, FAL_KEY."
 
 # Detect platform and emit appropriate format
 if [ -n "${CURSOR_PLUGIN_ROOT:-}" ]; then
-    # Cursor format
     cat <<EOF
 {"additional_context": "$CONTEXT"}
 EOF
 elif [ -n "${CLAUDE_PLUGIN_ROOT:-}" ]; then
-    # Claude Code format
     cat <<EOF
 {"hookSpecificOutput": {"additionalContext": "$CONTEXT"}}
 EOF
 elif [ -n "${COPILOT_CLI:-}" ]; then
-    # Copilot CLI format
     cat <<EOF
 {"additionalContext": "$CONTEXT"}
 EOF
 else
-    # Generic fallback
     cat <<EOF
 {"additionalContext": "$CONTEXT"}
 EOF
