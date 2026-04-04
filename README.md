@@ -1,8 +1,18 @@
-# fal Operator Engine
+# fal.ai Operator
 
-Agent-agnostic `fal` operator engine with a Codex skill adapter.
+Agent-agnostic operator engine for [fal.ai](https://fal.ai) — discover, probe, refine, and run 1000+ AI models with cost awareness.
 
-This repo is built around one portable Python CLI that can be used by humans or agents without MCP. Codex is the first adapter, implemented as a thin skill wrapper in [skills/fal](skills/fal).
+## What This Is
+
+- **Intelligent workflow:** discover→probe→refine→final with session persistence and cost gates
+- **Universal CLI:** works on any platform with Python — no MCP dependency
+- **Multi-model pipelines:** author fal Workflow JSON files with validation
+- **Multi-platform plugin:** Claude Code, Cursor, Codex, Gemini CLI
+
+## What This Is Not
+
+- Not a replacement for the [official fal MCP](https://fal.ai/docs/documentation/setting-up/mcp) — it complements it
+- Not tied to any one agent runtime
 
 ## Setup
 
@@ -12,55 +22,63 @@ export FAL_KEY=your_key_here
 uv run python scripts/fal.py --help
 ```
 
-The project is stdlib-only in v1, so there are no third-party runtime dependencies.
+**Prerequisites:** Python 3.10+, [uv](https://docs.astral.sh/uv/)
 
-## Core workflow
-
-```bash
-uv run python scripts/fal.py run \
-  --intent "make a cinematic 5s teaser from this image" \
-  --file ./input.jpg
-```
-
-The operator can:
-
-- discover candidate models
-- compare pricing
-- run a cheap probe
-- save a reusable session
-- refine based on feedback
-- pause before expensive final runs
-
-## What It Is
-
-- A standalone `fal` operator engine
-- An agent-agnostic CLI with file-based sessions
-- A thin Codex skill adapter over the shared engine
-
-## What It Is Not
-
-- Not an MCP-first integration
-- Not a bundle of model-specific wrappers
-- Not tied to any one agent runtime
-
-## Useful commands
+## Quick Start
 
 ```bash
-uv run python scripts/fal.py discover --intent "stylized product photo" --max-candidates 8
-uv run python scripts/fal.py schema --model "fal-ai/flux/dev"
-uv run python scripts/fal.py price --model "fal-ai/flux/dev" --units 4
-uv run python scripts/fal.py refine --session <session-id> --feedback "more dramatic lighting"
-uv run python scripts/fal.py final --session <session-id> --confirm-expensive
+# Generate an image
+uv run python scripts/fal.py run --intent "a serene mountain landscape at sunset"
+
+# Image-to-video with file upload
+uv run python scripts/fal.py run --intent "slow cinematic zoom" --file ./photo.jpg
+
+# Compare model pricing
+uv run python scripts/fal.py price --model "fal-ai/flux/dev" --model "fal-ai/kling-video/v2.6/pro/text-to-video"
+
+# Step-by-step workflow
+uv run python scripts/fal.py discover --intent "product photo" --max-candidates 8
+uv run python scripts/fal.py probe --session <id>
+uv run python scripts/fal.py refine --session <id> --feedback "more dramatic lighting"
+uv run python scripts/fal.py final --session <id> --confirm-expensive
 ```
 
-Sessions are stored under `.fal/sessions/` by default.
+## Skills
 
-## Adapter layout
+| Skill | Purpose |
+|-------|---------|
+| `fal` | All generation, editing, analysis, pricing, training — routes through operator CLI |
+| `fal-workflow` | Multi-model pipeline JSON authoring with validation rules |
 
-- Core engine: [fal_operator](fal_operator)
-- CLI wrapper: [scripts/fal.py](scripts/fal.py)
-- Shared docs: [references/session-contract.md](references/session-contract.md)
-- Codex adapter: [skills/fal](skills/fal)
+## Plugin Installation
+
+**Claude Code:**
+```bash
+claude plugin add /path/to/fal-ai-claude-code
+```
+
+**Cursor:** Install from `.cursor-plugin/plugin.json`.
+
+**Codex:** Follow `.codex/INSTALL.md`.
+
+**Gemini CLI:** See `GEMINI.md`.
+
+## Project Layout
+
+```
+fal_operator/          Core engine (stdlib-only Python)
+  api.py               HTTP client for fal.ai APIs
+  cli.py               CLI command handlers
+  policy.py            Task classification and model ranking
+  session.py           JSON session persistence
+scripts/fal.py         CLI entry point
+skills/
+  fal/SKILL.md         Main operator skill
+  fal-workflow/        Workflow JSON authoring skill
+hooks/                 Session-start hooks (multi-platform)
+references/            Session contract and decision policy docs
+tests/                 Unit tests
+```
 
 ## License
 
