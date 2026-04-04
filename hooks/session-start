@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+CONTEXT="fal.ai operator skills available. Use the 'fal' skill for image/video/audio/3D generation, editing, analysis, model discovery, pricing, and training. Use 'fal-workflow' for multi-model JSON pipeline authoring. Requires: Python 3.10+, uv, FAL_KEY."
+
+# Detect platform and emit appropriate format
+if [ -n "${CURSOR_PLUGIN_ROOT:-}" ]; then
+    # Cursor format
+    cat <<EOF
+{"additional_context": "$CONTEXT"}
+EOF
+elif [ -n "${CLAUDE_PLUGIN_ROOT:-}" ]; then
+    # Claude Code format
+    cat <<EOF
+{"hookSpecificOutput": {"additionalContext": "$CONTEXT"}}
+EOF
+elif [ -n "${COPILOT_CLI:-}" ]; then
+    # Copilot CLI format
+    cat <<EOF
+{"additionalContext": "$CONTEXT"}
+EOF
+else
+    # Generic fallback
+    cat <<EOF
+{"additionalContext": "$CONTEXT"}
+EOF
+fi
