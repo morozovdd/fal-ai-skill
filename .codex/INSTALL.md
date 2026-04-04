@@ -1,19 +1,20 @@
-# fal.ai Operator — Codex Setup
+# fal.ai Skills — Codex Setup
 
-This plugin provides an intent-first fal.ai operator with model discovery, pricing, probing, and refinement.
+This plugin provides fal.ai skills for model discovery, execution, and multi-model pipeline authoring.
 
 ## Prerequisites
 
-- Python 3.10+
-- `uv` package manager
+- bash
+- curl
+- jq
 - `FAL_KEY` environment variable
 
 ## Usage
 
-Read `skills/fal/SKILL.md` for the full operator guide. The primary interface is:
+Read `skills/fal/SKILL.md` for the full workflow guide. Quick test:
 
 ```bash
-uv run python scripts/fal.py run --intent "your task description" [--file input.jpg]
+bash skills/fal/scripts/search.sh --query "flux" --limit 3
 ```
 
 For multi-model pipeline workflows, read `skills/fal-workflow/SKILL.md`.

@@ -1,4 +1,4 @@
-# fal.ai Operator — Gemini CLI
+# fal.ai Skills — Gemini CLI
 
 This plugin provides fal.ai skills. Load the fal skill using `activate_skill`:
 
@@ -21,7 +21,7 @@ This plugin provides fal.ai skills. Load the fal skill using `activate_skill`:
 ## Quick Start
 
 ```bash
-uv run python scripts/fal.py run --intent "generate a sunset photo"
+bash skills/fal/scripts/search.sh --query "flux" --limit 3
 ```
 
-Requires: Python 3.10+, `uv`, `FAL_KEY` environment variable.
+Requires: bash, curl, jq, `FAL_KEY` environment variable.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-CONTEXT="fal.ai operator skills available. Use the 'fal' skill for image/video/audio/3D generation, editing, analysis, model discovery, pricing, and training. Use 'fal-workflow' for multi-model JSON pipeline authoring. Requires: Python 3.10+, uv, FAL_KEY."
+CONTEXT="fal.ai skills available. Use the 'fal' skill for image/video/audio/3D generation, editing, analysis, model discovery, pricing, and training. Use 'fal-workflow' for multi-model JSON pipeline authoring. Requires: bash, curl, jq, FAL_KEY."
 
 # Detect platform and emit appropriate format
 if [ -n "${CURSOR_PLUGIN_ROOT:-}" ]; then
