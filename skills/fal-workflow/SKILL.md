@@ -11,13 +11,7 @@ If you were dispatched as a subagent to execute a specific task, skip this skill
 
 Generate **100% working, production-ready fal.ai workflow JSON files**. Workflows chain multiple AI models together for complex generation pipelines.
 
-**References:**
-- [Model Reference](references/MODELS.md) - Detailed model configurations
-- [Common Patterns](references/PATTERNS.md) - Reusable workflow patterns
-- [Code Examples](references/EXAMPLES.md) - Code snippets and partial examples
-
-**Troubleshooting Reference:**
-- [Complete Workflows](references/WORKFLOWS.md) - Working JSON examples for debugging (use ONLY when user reports errors)
+**Model Discovery:** Use `bash skills/fal/scripts/search.sh` and `bash skills/fal/scripts/schema.sh` to discover current models and their parameters dynamically. Do not hardcode model IDs.
 
 ---
 
@@ -111,7 +105,7 @@ Generate **100% working, production-ready fal.ai workflow JSON files**. Workflow
 "prompt": "$node-llm.output"
 ```
 
-**To combine values:** Use `fal-ai/text-concat` or `fal-ai/workflow-utilities/merge-text`. See [Model Reference](references/MODELS.md#text-utilities-critical-for-combining-values).
+**To combine values:** Use `fal-ai/text-concat` or `fal-ai/workflow-utilities/merge-text`. Use `bash skills/fal/scripts/schema.sh --model "fal-ai/text-concat" --input` to see exact parameters.
 
 ---
 
@@ -189,7 +183,7 @@ Generate **100% working, production-ready fal.ai workflow JSON files**. Workflow
 | Music | `$node.audio_file.url` |
 | Frame Extract | `$node.frame.url` |
 
-Use `uv run python scripts/fal.py discover --query "model name"` to discover current models, or `uv run python scripts/fal.py schema --model "fal-ai/model-id"` for exact parameters. See `references/MODELS.md` for workflow code templates.
+Use `bash skills/fal/scripts/search.sh --query "model name"` to discover current models, or `bash skills/fal/scripts/schema.sh --model "fal-ai/model-id"` for exact parameters.
 
 ---
 
@@ -278,3 +272,5 @@ Example:
 ```
 https://fal.ai/api/openapi/queue/openapi.json?endpoint_id=fal-ai/nano-banana-pro
 ```
+
+Or use: `bash skills/fal/scripts/schema.sh --model "fal-ai/model-id"`
