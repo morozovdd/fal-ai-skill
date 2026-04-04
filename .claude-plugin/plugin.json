@@ -12,6 +12,5 @@
     "fal", "ai", "image", "video", "audio", "3d",
     "generation", "editing", "workflow"
   ],
-  "skills": "./skills/",
-  "hooks": "./hooks/hooks.json"
+  "skills": "./skills/"
 }

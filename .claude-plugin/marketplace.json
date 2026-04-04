@@ -1,10 +1,38 @@
 {
-  "name": "fal-ai-dev",
-  "description": "Development marketplace for fal.ai operator skills",
+  "name": "fal-ai-skills",
+  "owner": {
+    "name": "morozovdd",
+    "url": "https://github.com/morozovdd"
+  },
+  "metadata": {
+    "description": "fal.ai skills for Claude Code - generate images, videos, audio, 3D models, and more using fal.ai",
+    "version": "1.0.0"
+  },
   "plugins": [
     {
       "name": "fal-ai",
-      "source": "./"
+      "description": "Generate images, videos, audio, 3D models, edit media, train custom models, and more using fal.ai",
+      "version": "3.1.0",
+      "source": "./",
+      "category": "development",
+      "author": {
+        "name": "morozovdd"
+      },
+      "homepage": "https://github.com/morozovdd/fal-ai-skill",
+      "keywords": [
+        "fal",
+        "ai",
+        "image-generation",
+        "video-generation",
+        "text-to-image",
+        "text-to-video",
+        "text-to-speech",
+        "image-editing",
+        "3d",
+        "upscale",
+        "lora",
+        "training"
+      ]
     }
   ]
 }

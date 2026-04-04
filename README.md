@@ -19,7 +19,11 @@ The agent never picks a model or runs anything without your approval.
 ### Claude Code
 
 ```bash
-claude plugin add morozovdd/fal-ai-skill
+# Add the marketplace
+claude plugin marketplace add morozovdd/fal-ai-skill
+
+# Install the plugin
+claude plugin install fal-ai
 ```
 
 ### Cursor
