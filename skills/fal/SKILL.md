@@ -131,10 +131,15 @@ bash skills/fal/scripts/run.sh --model "fal-ai/flux/dev" \
 
 ### Step 4: Review and Refine
 
-Present the probe result to the user. If they request changes:
-- Adjust parameters based on feedback (prompt, settings)
-- Re-probe with the adjustments
-- Do NOT re-discover unless the user asks to try a different model
+Present the probe result to the user. Then wait — the user drives what happens next:
+
+- **"Looks good"** / **"Run it"** → proceed to Step 5 (final execution)
+- **"Make it more dramatic"** / parameter feedback → adjust prompt or settings, re-probe (repeat Step 3)
+- **"Try a different model"** → go back to Step 2, present model options again
+- **"Try model X specifically"** → switch to that model, re-probe (repeat Step 3)
+- **"Cancel"** / **"Never mind"** → stop
+
+This loop can repeat as many times as the user wants. Every iteration shows the result and waits for direction.
 
 ### Step 5: Final Execution
 
