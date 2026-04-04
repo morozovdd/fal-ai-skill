@@ -1,8 +1,0 @@
-[project]
-name = "fal-operator"
-version = "0.1.0"
-description = "Agent-agnostic fal operator engine with a Codex skill adapter."
-requires-python = ">=3.11"
-
-[tool.uv]
-package = false
