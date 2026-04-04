@@ -1,89 +1,82 @@
 # fal.ai Skills
 
-Agent-agnostic skills for [fal.ai](https://fal.ai) — discover, probe, refine, and run 1000+ AI models with cost awareness. Zero Python dependency.
+Skills for [fal.ai](https://fal.ai) — discover, compare, and run 1000+ AI models for image, video, audio, and 3D generation directly from your coding agent.
 
-## What This Is
+## How It Works
 
-- **Intelligent workflow:** SKILL.md-driven discover->probe->refine->final with cost gates
-- **Zero-dependency scripts:** bash + curl + jq — no Python, no venv, no package manager
-- **Multi-model pipelines:** author fal Workflow JSON files with validation
-- **Multi-platform plugin:** Claude Code, Cursor, Codex, Gemini CLI
+When you ask your agent to generate an image, create a video, or run any fal.ai model, the skill activates automatically. It guides the agent through a workflow:
 
-## What This Is Not
+1. **Discover** — search fal.ai's model catalog for candidates
+2. **Present options** — show you models with pricing, let you pick
+3. **Probe** — run a cheap sample to validate the approach
+4. **Refine** — adjust based on your feedback, re-probe as needed
+5. **Execute** — run at full quality once you're happy
 
-- Not a replacement for the [official fal MCP](https://fal.ai/docs/documentation/setting-up/mcp) — it complements it
-- Not tied to any one agent runtime
+The agent never picks a model or runs anything without your approval.
 
-## Setup
+## Installation
 
-```bash
-export FAL_KEY=your_key_here
-bash skills/fal/scripts/search.sh --query "flux" --limit 3
-```
-
-**Prerequisites:** bash, [curl](https://curl.se/), [jq](https://jqlang.github.io/jq/)
-
-## Quick Start
+### Claude Code
 
 ```bash
-# Discover models
-bash skills/fal/scripts/search.sh --query "image generation" --category "text-to-image" --limit 5
-
-# Check pricing
-bash skills/fal/scripts/pricing.sh --model "fal-ai/flux/dev"
-
-# Generate an image
-bash skills/fal/scripts/run.sh --model "fal-ai/flux/dev" --prompt "a sunset over mountains"
-
-# Async video generation
-bash skills/fal/scripts/queue.sh submit --model "fal-ai/kling-video/v2.6/pro/text-to-video" --prompt "cinematic sunset"
-
-# Upload a file
-bash skills/fal/scripts/upload.sh --file ./photo.jpg
-
-# Search documentation
-bash skills/fal/scripts/docs.sh --query "flux lora"
+claude plugin add morozovdd/fal-ai-skill
 ```
 
-## Skills
+### Cursor
+
+Search for "fal-ai" in the plugin marketplace, or install from `.cursor-plugin/plugin.json`.
+
+### Codex
+
+Tell Codex:
+
+```
+Fetch and follow instructions from https://raw.githubusercontent.com/morozovdd/fal-ai-skill/main/.codex/INSTALL.md
+```
+
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/morozovdd/fal-ai-skill
+```
+
+### Prerequisites
+
+- **FAL_KEY** — get one at [fal.ai/dashboard/keys](https://fal.ai/dashboard/keys)
+- bash, curl, jq (standard on macOS and Linux)
+
+## What's Inside
+
+### Skills
 
 | Skill | Purpose |
 |-------|---------|
-| `fal` | All generation, editing, analysis, pricing, training — workflow brain + bash scripts |
+| `fal` | Image/video/audio/3D generation, editing, analysis, model discovery, pricing, training |
 | `fal-workflow` | Multi-model pipeline JSON authoring with validation rules |
 
-## Plugin Installation
+### Scripts
 
-**Claude Code:**
-```bash
-claude plugin add /path/to/fal-ai-claude-code
-```
+All scripts live in `skills/fal/scripts/` and share `skills/fal/lib/common.sh` for auth and HTTP helpers.
 
-**Cursor:** Install from `.cursor-plugin/plugin.json`.
+| Script | Purpose |
+|--------|---------|
+| `search.sh` | Discover models by query and category |
+| `schema.sh` | Fetch model input/output parameters |
+| `pricing.sh` | Compare model pricing |
+| `run.sh` | Run a model synchronously |
+| `queue.sh` | Submit, check, and manage async jobs |
+| `upload.sh` | Upload files to fal CDN |
+| `docs.sh` | Search fal documentation |
 
-**Codex:** Follow `.codex/INSTALL.md`.
+## The Basic Workflow
 
-**Gemini CLI:** See `GEMINI.md`.
+1. **fal skill** activates when you mention generating, editing, or analyzing media
+2. Agent discovers models, presents options with pricing, waits for your choice
+3. Runs a cheap probe, shows you the result
+4. You refine (adjust prompt, settings, or try a different model) as many times as needed
+5. Final execution at full quality
 
-## Project Layout
-
-```
-skills/
-  fal/
-    SKILL.md             Workflow brain (instructions + rules)
-    lib/common.sh        Shared auth, HTTP, jq helpers
-    scripts/
-      search.sh          Model discovery
-      schema.sh          Model schema lookup
-      pricing.sh         Pricing lookup
-      run.sh             Sync execution (with auto-upload)
-      queue.sh           Async job lifecycle
-      upload.sh          File upload to CDN
-      docs.sh            Documentation search
-  fal-workflow/
-    SKILL.md             Workflow JSON authoring rules
-hooks/                   Session-start hooks (multi-platform)
-```
+For multi-model pipelines (e.g., generate image → animate → add audio), the **fal-workflow** skill handles structured JSON pipeline authoring.
 
 ## License
 
