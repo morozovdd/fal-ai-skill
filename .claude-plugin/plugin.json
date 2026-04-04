@@ -6,7 +6,7 @@
     "name": "fal-ai"
   },
   "homepage": "https://fal.ai",
-  "repository": "https://github.com/fal-ai/claude-code",
+  "repository": "https://github.com/morozovdd/fal-ai-skill",
   "license": "MIT",
   "keywords": [
     "fal", "ai", "image", "video", "audio", "3d",
