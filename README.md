@@ -34,6 +34,12 @@ Tell Codex:
 Fetch and follow instructions from https://raw.githubusercontent.com/morozovdd/fal-ai-skill/main/.codex/INSTALL.md
 ```
 
+### GitHub Copilot CLI
+
+```bash
+copilot plugin add morozovdd/fal-ai-skill
+```
+
 ### Gemini CLI
 
 ```bash
