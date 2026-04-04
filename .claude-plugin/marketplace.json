@@ -1,0 +1,10 @@
+{
+  "name": "fal-ai-dev",
+  "description": "Development marketplace for fal.ai operator skills",
+  "plugins": [
+    {
+      "name": "fal-ai",
+      "source": "./"
+    }
+  ]
+}
