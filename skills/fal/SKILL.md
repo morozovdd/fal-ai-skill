@@ -62,6 +62,10 @@ All scripts support `--json` for raw JSON output and `--help` for usage.
 
 ## WORKFLOW INSTRUCTIONS
 
+<HARD-GATE>
+NEVER execute a model without the user explicitly choosing it. Always present model options with pricing and wait for the user to pick. The only exception is if the user names a specific model in their request.
+</HARD-GATE>
+
 These rules encode the workflow intelligence. Follow them for every fal.ai task.
 
 ### Step 1: Classify the Task
@@ -80,32 +84,37 @@ Identify the user's intent and map it to a model category.
 | "3D model", "mesh", "point cloud" | text-to-3d | `--category text-to-3d` |
 | "train", "fine-tune", "lora" | training | `--query "training lora"` |
 
-### Step 2: Discover Models
+### Step 2: Discover Models and Present Options
 
-**Always discover first.** Never assume model IDs — they change.
+**HARD RULE: Never pick a model automatically. Always present options and let the user choose.**
 
-```bash
-bash skills/fal/scripts/search.sh --query "flux" --category "text-to-image" --limit 5
-```
-
-If the user specifies a model explicitly (e.g., "use flux dev"), skip discovery:
-```bash
-bash skills/fal/scripts/schema.sh --model "fal-ai/flux/dev" --input
-```
-
-### Step 3: Compare Pricing
-
-Before executing, check costs:
+Discover candidates:
 
 ```bash
-bash skills/fal/scripts/pricing.sh --model "fal-ai/flux/dev" --model "fal-ai/flux-pro"
+bash skills/fal/scripts/search.sh --category "text-to-image" --limit 5
 ```
 
-**Cost gate:** If pricing shows > $0.10/image or > $0.50/second of video, ask the user to confirm before running.
+Then fetch pricing for the top candidates:
 
-### Step 4: Probe (Cheap Sample)
+```bash
+bash skills/fal/scripts/pricing.sh --model "fal-ai/flux-2" --model "fal-ai/flux-2-pro" --model "fal-ai/recraft-v3"
+```
 
-Run a low-cost sample to validate the approach before committing to expensive generation.
+Present the options to the user with pricing:
+
+> Here are the available models for text-to-image:
+>
+> 1. **fal-ai/flux-2** — $0.012/megapixel
+> 2. **fal-ai/flux-2-pro** — $0.05/megapixel
+> 3. **fal-ai/recraft-v3** — $0.02/megapixel
+>
+> Which one would you like to use?
+
+**Only proceed after the user picks a model.** If the user specifies a model upfront (e.g., "use flux"), skip discovery and confirm: "I'll use fal-ai/flux-2, correct?"
+
+### Step 3: Probe (Cheap Sample)
+
+After the user picks a model, run a low-cost sample to validate the approach.
 
 **Probe reduction rules — always apply these for probes:**
 - Set `num_images=1` (never generate multiple images in a probe)
@@ -120,14 +129,14 @@ bash skills/fal/scripts/run.sh --model "fal-ai/flux/dev" \
     --set num_images=1 --set image_size=square
 ```
 
-### Step 5: Review and Refine
+### Step 4: Review and Refine
 
 Present the probe result to the user. If they request changes:
 - Adjust parameters based on feedback (prompt, settings)
 - Re-probe with the adjustments
 - Do NOT re-discover unless the user asks to try a different model
 
-### Step 6: Final Execution
+### Step 5: Final Execution
 
 Run with full quality settings:
 
