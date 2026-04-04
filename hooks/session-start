@@ -20,19 +20,11 @@ CONTEXT="fal.ai skills available. Use the 'fal' skill for image/video/audio/3D g
 
 # Detect platform and emit appropriate format
 if [ -n "${CURSOR_PLUGIN_ROOT:-}" ]; then
-    cat <<EOF
-{"additional_context": "$CONTEXT"}
-EOF
+    jq -n --arg ctx "$CONTEXT" '{"additional_context": $ctx}'
 elif [ -n "${CLAUDE_PLUGIN_ROOT:-}" ]; then
-    cat <<EOF
-{"hookSpecificOutput": {"additionalContext": "$CONTEXT"}}
-EOF
+    jq -n --arg ctx "$CONTEXT" '{"hookSpecificOutput": {"additionalContext": $ctx}}'
 elif [ -n "${COPILOT_CLI:-}" ]; then
-    cat <<EOF
-{"additionalContext": "$CONTEXT"}
-EOF
+    jq -n --arg ctx "$CONTEXT" '{"additionalContext": $ctx}'
 else
-    cat <<EOF
-{"additionalContext": "$CONTEXT"}
-EOF
+    jq -n --arg ctx "$CONTEXT" '{"additionalContext": $ctx}'
 fi

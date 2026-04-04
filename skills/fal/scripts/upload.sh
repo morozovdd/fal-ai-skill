@@ -113,7 +113,6 @@ upload_status=$(echo "$upload_response" | tail -n1)
 upload_body=$(echo "$upload_response" | sed '$d')
 
 if [ "$upload_status" -ge 400 ] 2>/dev/null; then
-    local err_msg
     err_msg=$(echo "$upload_body" | jq -r '.detail // .message // .error // "Unknown error"' 2>/dev/null || echo "$upload_body")
     fal_error "Upload failed: HTTP $upload_status — $err_msg"
 fi

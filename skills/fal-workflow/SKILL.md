@@ -166,8 +166,6 @@ Generate **100% working, production-ready fal.ai workflow JSON files**. Workflow
 
 ---
 
----
-
 ## Quick Reference Card
 
 ### Output References

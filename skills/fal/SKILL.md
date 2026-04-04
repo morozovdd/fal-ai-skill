@@ -112,6 +112,8 @@ Present the options to the user with pricing:
 
 **Only proceed after the user picks a model.** If the user specifies a model upfront (e.g., "use flux"), skip discovery and confirm: "I'll use fal-ai/flux-2, correct?"
 
+**Cost awareness:** When presenting model options, always include pricing. Flag models that cost > $0.10/image or > $0.50/second of video as expensive.
+
 ### Step 3: Probe (Cheap Sample)
 
 After the user picks a model, run a low-cost sample to validate the approach.

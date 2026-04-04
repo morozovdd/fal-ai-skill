@@ -1,3 +1,7 @@
-# fal.ai Operator
+# fal.ai Skill
 
-See CLAUDE.md for project instructions. For skill usage, read `skills/fal/SKILL.md`.
+fal.ai skill plugin for agent-assisted media generation.
+
+Read `skills/fal/SKILL.md` for the full workflow guide. Run scripts from `skills/fal/scripts/`.
+
+Prerequisites: bash, curl, jq, FAL_KEY environment variable.

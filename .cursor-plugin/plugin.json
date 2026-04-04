@@ -1,6 +1,6 @@
 {
   "name": "fal-ai",
-  "description": "Intent-first fal.ai operator: discover, probe, refine, and run 1000+ AI models",
+  "description": "Intent-first fal.ai operator: discover, probe, refine, and run 1000+ AI models with cost awareness",
   "version": "3.1.0",
   "skills": "./skills/",
   "hooks": "./hooks/hooks-cursor.json"

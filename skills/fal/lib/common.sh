@@ -68,11 +68,18 @@ fal_load_env() {
     if [ -n "$env_file" ]; then
         # Source only KEY=VALUE lines, skip comments and empty lines
         while IFS= read -r line; do
+            # Strip CRLF
+            line="${line%$'\r'}"
             # Skip empty lines and comments
             [[ -z "$line" || "$line" == \#* ]] && continue
             # Only export if it looks like KEY=VALUE
             if [[ "$line" =~ ^[A-Za-z_][A-Za-z0-9_]*= ]]; then
-                export "$line"
+                # Strip surrounding quotes from value
+                local key="${line%%=*}"
+                local val="${line#*=}"
+                val="${val#\"}" && val="${val%\"}"
+                val="${val#\'}" && val="${val%\'}"
+                export "${key}=${val}"
             fi
         done < "$env_file"
     fi
