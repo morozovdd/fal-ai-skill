@@ -70,15 +70,15 @@ if [ -n "$FAL_RAW_JSON" ]; then
     fal_output "$result"
 else
     # Parse and display human-readable list
-    count=$(echo "$result" | jq '.data | length')
+    count=$(echo "$result" | jq '(.models // .data // []) | length')
     if [ "$count" -eq 0 ]; then
         echo "No models found."
         exit 0
     fi
 
     echo "$result" | jq -r '
-        .data | to_entries[] |
-        "\(.key + 1). \(.value.endpoint_id) [\(.value.category // "unknown")] \(
+        (.models // .data // []) | to_entries[] |
+        "\(.key + 1). \(.value.endpoint_id) [\(.value.metadata.category // .value.category // "unknown")] \(
             if .value.pricing then
                 "$\(.value.pricing.price // "N/A")/\(.value.pricing.unit // "call")"
             else

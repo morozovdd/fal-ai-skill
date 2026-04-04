@@ -68,6 +68,8 @@ if [ -n "$FAL_RAW_JSON" ]; then
 else
     echo "$all_results" | jq -r '
         .[] |
-        "\(._model)  $\(.price // "N/A")/\(.unit // "call")  base: $\(.base_price // "N/A")  \(.description // "")"
+        (._model) as $model |
+        (.prices // [])[] |
+        "\($model)  $\(.unit_price // "N/A")/\(.unit // "call")  \(.currency // "USD")"
     '
 fi
