@@ -1,69 +1,66 @@
-# fal.ai Skills for Claude Code
+# fal Operator Engine
 
-Claude Code marketplace plugin for [fal.ai](https://fal.ai) — generate images, videos, audio, 3D models, and more directly from Claude Code.
+Agent-agnostic `fal` operator engine with a Codex skill adapter.
 
-Based on the official [fal-ai-community/skills](https://github.com/fal-ai-community/skills) by the fal.ai team.
+This repo is built around one portable Python CLI that can be used by humans or agents without MCP. Codex is the first adapter, implemented as a thin skill wrapper in [skills/fal](skills/fal).
 
-## Installation
-
-### 1. Add the marketplace
+## Setup
 
 ```bash
-claude plugin marketplace add morozovdd/fal-ai-claude-code
-```
-
-### 2. Install the plugin
-
-```bash
-claude plugin install fal-ai
-```
-
-### 3. Set your API key
-
-Get a key at [fal.ai/dashboard/keys](https://fal.ai/dashboard/keys), then add it to your Claude Code settings:
-
-```bash
-# Option 1: via environment
+uv venv
 export FAL_KEY=your_key_here
-
-# Option 2: via the built-in setup skill
-# Just ask Claude: "set up my fal.ai API key"
+uv run python scripts/fal.py --help
 ```
 
-## Skills Included
+The project is stdlib-only in v1, so there are no third-party runtime dependencies.
 
-| Skill | Description |
-|-------|-------------|
-| **fal-generate** | Generate images and videos with any fal.ai model (queue support, model search, schema inspection) |
-| **fal-image-edit** | Edit images — style transfer, object removal, background changes, inpainting |
-| **fal-audio** | Text-to-speech and speech-to-text |
-| **fal-upscale** | Upscale and enhance image resolution |
-| **fal-kling-o3** | Kling O3 — highest quality photorealistic images and video editing |
-| **fal-realtime** | Real-time image generation (~0.3s per image) |
-| **fal-video-edit** | Edit videos — remix, upscale, remove background, add audio |
-| **fal-lip-sync** | Talking head videos, lip sync, live portrait animation |
-| **fal-3d** | Text/image to 3D model generation |
-| **fal-vision** | Image analysis — segment, detect, OCR, describe |
-| **fal-restore** | Restore image quality — deblur, denoise, fix faces |
-| **fal-tryon** | Virtual clothing try-on |
-| **fal-train** | Train custom LoRA models |
-| **fal-platform** | Pricing, usage tracking, cost estimation, API key setup |
-| **fal-workflow** | Create multi-step model pipelines |
+## Core workflow
 
-## Usage
+```bash
+uv run python scripts/fal.py run \
+  --intent "make a cinematic 5s teaser from this image" \
+  --file ./input.jpg
+```
 
-Once installed, just ask Claude naturally:
+The operator can:
 
-- "Generate an image of a sunset over mountains"
-- "Turn this photo into anime style"
-- "Create a video from this image"
-- "Upscale this image to 4x"
-- "What's in this image?"
-- "How much would it cost to generate 100 images?"
+- discover candidate models
+- compare pricing
+- run a cheap probe
+- save a reusable session
+- refine based on feedback
+- pause before expensive final runs
 
-## Credits
+## What It Is
 
-All skills are from the [fal-ai-community/skills](https://github.com/fal-ai-community/skills) repository by the [fal.ai](https://fal.ai) team. This repo packages them as a Claude Code marketplace plugin.
+- A standalone `fal` operator engine
+- An agent-agnostic CLI with file-based sessions
+- A thin Codex skill adapter over the shared engine
+
+## What It Is Not
+
+- Not an MCP-first integration
+- Not a bundle of model-specific wrappers
+- Not tied to any one agent runtime
+
+## Useful commands
+
+```bash
+uv run python scripts/fal.py discover --intent "stylized product photo" --max-candidates 8
+uv run python scripts/fal.py schema --model "fal-ai/flux/dev"
+uv run python scripts/fal.py price --model "fal-ai/flux/dev" --units 4
+uv run python scripts/fal.py refine --session <session-id> --feedback "more dramatic lighting"
+uv run python scripts/fal.py final --session <session-id> --confirm-expensive
+```
+
+Sessions are stored under `.fal/sessions/` by default.
+
+## Adapter layout
+
+- Core engine: [fal_operator](fal_operator)
+- CLI wrapper: [scripts/fal.py](scripts/fal.py)
+- Shared docs: [references/session-contract.md](references/session-contract.md)
+- Codex adapter: [skills/fal](skills/fal)
 
 ## License
 
