@@ -1,10 +1,11 @@
 ---
 name: fal-workflow
-description: Generate production-ready fal.ai workflow JSON files. Use when user requests "create workflow", "chain models", "multi-step generation", "image to video pipeline", or complex AI generation pipelines.
-metadata:
-  author: fal-ai
-  version: "3.0.0"
+description: Use when creating fal.ai multi-model pipeline workflows as JSON. Triggers on "create workflow", "chain models", "multi-step pipeline", "image to video pipeline", or complex AI generation pipelines.
 ---
+
+<SUBAGENT-STOP>
+If you were dispatched as a subagent to execute a specific task, skip this skill.
+</SUBAGENT-STOP>
 
 # fal.ai Workflow Generator
 
@@ -188,7 +189,7 @@ Generate **100% working, production-ready fal.ai workflow JSON files**. Workflow
 | Music | `$node.audio_file.url` |
 | Frame Extract | `$node.frame.url` |
 
-Use `search-models.sh` or `search_models` MCP tool to discover current models. See `references/MODELS.md` for workflow code templates.
+Use `uv run python scripts/fal.py discover --query "model name"` to discover current models, or `uv run python scripts/fal.py schema --model "fal-ai/model-id"` for exact parameters. See `references/MODELS.md` for workflow code templates.
 
 ---
 
@@ -233,24 +234,7 @@ Before outputting any workflow, verify:
 
 ## Usage
 
-### Using Script
-
-```bash
-bash /mnt/skills/user/fal-workflow/scripts/create-workflow.sh \
-  --name "my-workflow" \
-  --title "My Workflow Title" \
-  --nodes '[...]' \
-  --outputs '{...}'
-```
-
-### Using MCP Tool
-
-```javascript
-mcp__fal-ai__create-workflow({
-  smartMode: true,
-  intent: "Generate a story with LLM, create an illustration, then animate it"
-})
-```
+The agent constructs workflow JSON files directly, following all the rules and schema definitions in this skill. No scripts or MCP tools are needed — author the JSON inline according to the Core Architecture and Critical Rules sections above.
 
 ---
 
