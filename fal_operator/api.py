@@ -20,6 +20,7 @@ class FalAPI:
     RUN_BASE = "https://fal.run"
     OPENAPI_BASE = "https://fal.ai/api/openapi/queue/openapi.json"
     STORAGE_TOKEN_URL = "https://rest.alpha.fal.ai/storage/auth/token?storage_type=fal-cdn-v3"
+    DOCS_URL = "https://fal.ai/docs/llms.txt"
 
     def __init__(self, api_key: str | None = None, timeout: int = 60) -> None:
         self.api_key = api_key or os.environ.get("FAL_KEY") or load_fal_key()
@@ -71,6 +72,40 @@ class FalAPI:
 
     def cancel_job(self, model_id: str, request_id: str) -> dict[str, Any]:
         return self._request_json("PUT", f"{self.QUEUE_BASE}/{model_id}/requests/{request_id}/cancel")
+
+    def search_docs(self, query: str, *, limit: int = 10) -> list[dict[str, Any]]:
+        """Search fal documentation by keyword matching against the docs index."""
+        text = self._fetch_text(self.DOCS_URL)
+        query_lower = query.lower()
+        query_terms = query_lower.split()
+        results: list[dict[str, Any]] = []
+        for line in text.splitlines():
+            line = line.strip()
+            if not line.startswith("- ["):
+                continue
+            bracket_end = line.find("](")
+            if bracket_end == -1:
+                continue
+            title = line[3:bracket_end]
+            paren_end = line.find(")", bracket_end + 2)
+            if paren_end == -1:
+                continue
+            url = line[bracket_end + 2:paren_end]
+            title_lower = title.lower()
+            url_lower = url.lower()
+            if any(term in title_lower or term in url_lower for term in query_terms):
+                results.append({"title": title, "url": url})
+                if len(results) >= limit:
+                    break
+        return results
+
+    def _fetch_text(self, url: str) -> str:
+        request = Request(url, headers=self._headers(), method="GET")
+        try:
+            with urlopen(request, timeout=self.timeout) as response:
+                return response.read().decode("utf-8")
+        except (HTTPError, URLError) as exc:
+            raise FalAPIError(f"Failed to fetch {url}: {exc}") from exc
 
     def upload_file(self, path: str | Path) -> dict[str, Any]:
         file_path = Path(path)

@@ -5,8 +5,9 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from fal_operator.api import load_fal_key
+from fal_operator.api import FalAPI, load_fal_key
 from fal_operator.cli import build_arguments, parse_assignment, reduce_for_probe
 from fal_operator.policy import choose_probe_candidate, classify_task, rank_candidates
 from fal_operator.session import SessionStore
@@ -99,6 +100,34 @@ class EnvTests(unittest.TestCase):
                 self.assertEqual(load_fal_key(), "test-secret")
             finally:
                 os.chdir(original_cwd)
+
+
+class DocsTests(unittest.TestCase):
+    def test_search_docs_filters_by_query(self) -> None:
+        fake_content = """# fal Docs
+- [LoRA Training Guide](https://fal.ai/docs/guides/lora-training)
+- [Queue API Reference](https://fal.ai/docs/api/queue)
+- [Flux Model Guide](https://fal.ai/docs/guides/flux-lora)
+- [Account Setup](https://fal.ai/docs/setup/account)
+"""
+        api = FalAPI.__new__(FalAPI)
+        api.api_key = "fake"
+        api.timeout = 10
+        with patch.object(api, '_fetch_text', return_value=fake_content):
+            results = api.search_docs("lora")
+        titles = [r["title"] for r in results]
+        self.assertIn("LoRA Training Guide", titles)
+        self.assertIn("Flux Model Guide", titles)
+        self.assertNotIn("Account Setup", titles)
+
+    def test_search_docs_returns_empty_for_no_match(self) -> None:
+        fake_content = "# fal Docs\n- [Queue API](https://fal.ai/docs/api/queue)\n"
+        api = FalAPI.__new__(FalAPI)
+        api.api_key = "fake"
+        api.timeout = 10
+        with patch.object(api, '_fetch_text', return_value=fake_content):
+            results = api.search_docs("nonexistent-topic-xyz")
+        self.assertEqual(results, [])
 
 
 if __name__ == "__main__":

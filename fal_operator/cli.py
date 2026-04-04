@@ -91,6 +91,10 @@ def build_parser() -> argparse.ArgumentParser:
     final.add_argument("--yes", action="store_true", help="Bypass expensive-run confirmation.")
     final.add_argument("--confirm-expensive", action="store_true", help="Acknowledge the final run.")
 
+    docs = subparsers.add_parser("docs", help="Search fal documentation.")
+    docs.add_argument("--query", required=True, help="Search query for fal docs.")
+    docs.add_argument("--limit", type=int, default=10, help="Max results to return.")
+
     return parser
 
 
@@ -134,6 +138,11 @@ def handle_command(args: argparse.Namespace) -> dict[str, Any]:
         api = FalAPI()
         schema = api.get_model_schema(args.model)
         return {"ok": True, "command": "schema", "model": args.model, "schema": schema}
+
+    if args.command == "docs":
+        api = FalAPI()
+        results = api.search_docs(args.query, limit=args.limit)
+        return {"ok": True, "command": "docs", "query": args.query, "results": results}
 
     if args.command == "price":
         api = FalAPI()
@@ -620,6 +629,12 @@ def emit(payload: dict[str, Any], *, as_json: bool) -> None:
         print(f"Stage: {payload['stage']}")
     if payload.get("message"):
         print(payload["message"])
+
+    if payload.get("results") and payload.get("command") == "docs":
+        print("Documentation results:")
+        for entry in payload["results"]:
+            print(f"  {entry['title']}")
+            print(f"    {entry['url']}")
 
     if payload.get("candidates"):
         print("Candidates:")
